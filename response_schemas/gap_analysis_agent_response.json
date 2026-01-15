@@ -1,0 +1,109 @@
+{
+  "agent_name": "Gap Analysis Agent",
+  "agent_id": "69694dc1a5272eccb326b5b3",
+  "agent_purpose": "analyzer",
+  "description": "Compares PDF constraints vs database rules and flags gaps (matched, missing, mismatch)",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "gap_analysis_results": [
+        "any"
+      ],
+      "summary_statistics": {
+        "total_constraints_analyzed": "number",
+        "matched_count": "number",
+        "missing_config_count": "number",
+        "partial_match_count": "number",
+        "mismatch_count": "number",
+        "compliance_score": "number"
+      },
+      "what_if_scenarios": [
+        "any"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string",
+      "error_message": "string",
+      "required_input_format": {
+        "constraints": [
+          {
+            "constraint_id": "string",
+            "rule_type": "string",
+            "parameter": "string",
+            "expected_value": "string",
+            "description": "string"
+          }
+        ]
+      },
+      "usage_example": "string"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "gap_analysis_results": [],
+      "summary_statistics": {
+        "total_constraints_analyzed": 0,
+        "matched_count": 0,
+        "missing_config_count": 0,
+        "partial_match_count": 0,
+        "mismatch_count": 0,
+        "compliance_score": 0
+      },
+      "what_if_scenarios": []
+    },
+    "metadata": {
+      "agent_name": "Gap Analysis Agent",
+      "timestamp": "2025-01-20T08:15:32Z",
+      "error_message": "No constraint data provided for analysis. Please provide PDF-extracted investment constraints or compliance rules to analyze against Sentinel database configuration.",
+      "required_input_format": {
+        "constraints": [
+          {
+            "constraint_id": "string",
+            "rule_type": "string",
+            "parameter": "string",
+            "expected_value": "string",
+            "description": "string"
+          }
+        ]
+      },
+      "usage_example": "Please provide investment constraints extracted from PDF guidelines, including constraint IDs, rule types, parameters, and expected values for gap analysis."
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-15T20:35:58.056523",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "gap_analysis_results": [],
+      "summary_statistics": {
+        "total_constraints_analyzed": 0,
+        "matched_count": 0,
+        "missing_config_count": 0,
+        "partial_match_count": 0,
+        "mismatch_count": 0,
+        "compliance_score": 0
+      },
+      "what_if_scenarios": []
+    },
+    "metadata": {
+      "agent_name": "Gap Analysis Agent",
+      "timestamp": "2025-01-20T08:15:32Z",
+      "error_message": "No constraint data provided for analysis. Please provide PDF-extracted investment constraints or compliance rules to analyze against Sentinel database configuration.",
+      "required_input_format": {
+        "constraints": [
+          {
+            "constraint_id": "string",
+            "rule_type": "string",
+            "parameter": "string",
+            "expected_value": "string",
+            "description": "string"
+          }
+        ]
+      },
+      "usage_example": "Please provide investment constraints extracted from PDF guidelines, including constraint IDs, rule types, parameters, and expected values for gap analysis."
+    }
+  }
+}

@@ -1,0 +1,458 @@
+{
+  "agent_name": "Universe Simulation Agent",
+  "agent_id": "69694de8a5272eccb326b5b4",
+  "agent_purpose": "analyzer",
+  "description": "Simulates universe filtering with funnel visualization showing filtering cascade",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "simulation_metadata": {
+        "total_assets_initial": "number",
+        "total_assets_final": "number",
+        "total_reduction_percentage": "number",
+        "filters_applied": "number"
+      },
+      "funnel_stages": [
+        {
+          "stage_number": "number",
+          "rule_name": "string",
+          "constraint_description": "string",
+          "assets_before_filter": "number",
+          "assets_after_filter": "number",
+          "assets_removed": "number",
+          "reduction_percentage": "number",
+          "sample_removed_assets": [
+            {
+              "asset_id": "string",
+              "asset_name": "string",
+              "reason_excluded": "string"
+            }
+          ]
+        }
+      ],
+      "final_universe": {
+        "total_securities": "number",
+        "breakdown_by_asset_class": {
+          "equity": "number",
+          "fixed_income": "number",
+          "alternatives": "number",
+          "cash": "number"
+        },
+        "breakdown_by_region": {
+          "north_america": "number",
+          "europe": "number",
+          "asia_pacific": "number",
+          "emerging_markets": "number"
+        }
+      },
+      "visualization_data": {
+        "funnel_chart_data": [
+          {
+            "stage": "string",
+            "count": "number",
+            "percentage": "number"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "simulation_metadata": {
+        "total_assets_initial": 10000,
+        "total_assets_final": 847,
+        "total_reduction_percentage": 91.53,
+        "filters_applied": 5
+      },
+      "funnel_stages": [
+        {
+          "stage_number": 1,
+          "rule_name": "Asset Class Filter",
+          "constraint_description": "Exclude derivatives, structured products, and illiquid securities",
+          "assets_before_filter": 10000,
+          "assets_after_filter": 7200,
+          "assets_removed": 2800,
+          "reduction_percentage": 28.0,
+          "sample_removed_assets": [
+            {
+              "asset_id": "DRV-001",
+              "asset_name": "S&P 500 Call Option Dec 2024",
+              "reason_excluded": "Derivative instrument - not permitted"
+            },
+            {
+              "asset_id": "STR-045",
+              "asset_name": "Structured Note Linked to Oil Prices",
+              "reason_excluded": "Structured product - complexity restriction"
+            },
+            {
+              "asset_id": "PVT-123",
+              "asset_name": "Private Equity Fund III",
+              "reason_excluded": "Illiquid alternative - liquidity constraint"
+            }
+          ]
+        },
+        {
+          "stage_number": 2,
+          "rule_name": "Credit Quality Filter",
+          "constraint_description": "Fixed income must be investment grade (BBB- or higher)",
+          "assets_before_filter": 7200,
+          "assets_after_filter": 5400,
+          "assets_removed": 1800,
+          "reduction_percentage": 25.0,
+          "sample_removed_assets": [
+            {
+              "asset_id": "BOND-789",
+              "asset_name": "High Yield Corp Bond 5.5% 2028",
+              "reason_excluded": "Credit rating BB+ - below investment grade"
+            },
+            {
+              "asset_id": "BOND-456",
+              "asset_name": "Emerging Market Sovereign Bond",
+              "reason_excluded": "Credit rating B - high risk profile"
+            },
+            {
+              "asset_id": "BOND-234",
+              "asset_name": "Distressed Debt Fund",
+              "reason_excluded": "Credit rating CCC - speculative grade"
+            }
+          ]
+        },
+        {
+          "stage_number": 3,
+          "rule_name": "Geographic Restriction",
+          "constraint_description": "Exclude securities from sanctioned countries and high-risk jurisdictions",
+          "assets_before_filter": 5400,
+          "assets_after_filter": 4100,
+          "assets_removed": 1300,
+          "reduction_percentage": 24.07,
+          "sample_removed_assets": [
+            {
+              "asset_id": "EQ-RUS-012",
+              "asset_name": "Russian Oil Company ADR",
+              "reason_excluded": "Sanctioned country - Russia"
+            },
+            {
+              "asset_id": "EQ-IRN-045",
+              "asset_name": "Iranian Industrial ETF",
+              "reason_excluded": "Sanctioned country - Iran"
+            },
+            {
+              "asset_id": "EQ-VEN-078",
+              "asset_name": "Venezuelan Telecom Stock",
+              "reason_excluded": "High-risk jurisdiction with sanctions"
+            }
+          ]
+        },
+        {
+          "stage_number": 4,
+          "rule_name": "Liquidity Filter",
+          "constraint_description": "Minimum average daily trading volume of $1M",
+          "assets_before_filter": 4100,
+          "assets_after_filter": 2500,
+          "assets_removed": 1600,
+          "reduction_percentage": 39.02,
+          "sample_removed_assets": [
+            {
+              "asset_id": "EQ-MICRO-234",
+              "asset_name": "Small Cap Biotech Inc",
+              "reason_excluded": "Average daily volume $450K - below minimum"
+            },
+            {
+              "asset_id": "EQ-PENNY-567",
+              "asset_name": "Micro-Cap Technology Stock",
+              "reason_excluded": "Average daily volume $200K - illiquid"
+            },
+            {
+              "asset_id": "BOND-MUNI-890",
+              "asset_name": "Municipal Bond Series 2020",
+              "reason_excluded": "Average daily volume $600K - insufficient liquidity"
+            }
+          ]
+        },
+        {
+          "stage_number": 5,
+          "rule_name": "ESG Screening",
+          "constraint_description": "Exclude tobacco, controversial weapons, and ESG score below 50",
+          "assets_before_filter": 2500,
+          "assets_after_filter": 847,
+          "assets_removed": 1653,
+          "reduction_percentage": 66.12,
+          "sample_removed_assets": [
+            {
+              "asset_id": "EQ-TOB-123",
+              "asset_name": "Tobacco Holdings International",
+              "reason_excluded": "Tobacco manufacturer - ESG exclusion"
+            },
+            {
+              "asset_id": "EQ-DEF-456",
+              "asset_name": "Defense Contractor - Cluster Munitions",
+              "reason_excluded": "Controversial weapons - landmines and cluster bombs"
+            },
+            {
+              "asset_id": "EQ-COAL-789",
+              "asset_name": "Coal Mining Corporation",
+              "reason_excluded": "ESG score 28 - environmental concerns"
+            }
+          ]
+        }
+      ],
+      "final_universe": {
+        "total_securities": 847,
+        "breakdown_by_asset_class": {
+          "equity": 512,
+          "fixed_income": 268,
+          "alternatives": 45,
+          "cash": 22
+        },
+        "breakdown_by_region": {
+          "north_america": 423,
+          "europe": 245,
+          "asia_pacific": 156,
+          "emerging_markets": 23
+        }
+      },
+      "visualization_data": {
+        "funnel_chart_data": [
+          {
+            "stage": "Initial Universe",
+            "count": 10000,
+            "percentage": 100.0
+          },
+          {
+            "stage": "After Asset Class Filter",
+            "count": 7200,
+            "percentage": 72.0
+          },
+          {
+            "stage": "After Credit Quality Filter",
+            "count": 5400,
+            "percentage": 54.0
+          },
+          {
+            "stage": "After Geographic Filter",
+            "count": 4100,
+            "percentage": 41.0
+          },
+          {
+            "stage": "After Liquidity Filter",
+            "count": 2500,
+            "percentage": 25.0
+          },
+          {
+            "stage": "After ESG Screening",
+            "count": 847,
+            "percentage": 8.47
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "agent_name": "Universe Simulation Agent",
+      "timestamp": "2025-01-18T10:30:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-15T20:36:22.731268",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "simulation_metadata": {
+        "total_assets_initial": 10000,
+        "total_assets_final": 847,
+        "total_reduction_percentage": 91.53,
+        "filters_applied": 5
+      },
+      "funnel_stages": [
+        {
+          "stage_number": 1,
+          "rule_name": "Asset Class Filter",
+          "constraint_description": "Exclude derivatives, structured products, and illiquid securities",
+          "assets_before_filter": 10000,
+          "assets_after_filter": 7200,
+          "assets_removed": 2800,
+          "reduction_percentage": 28.0,
+          "sample_removed_assets": [
+            {
+              "asset_id": "DRV-001",
+              "asset_name": "S&P 500 Call Option Dec 2024",
+              "reason_excluded": "Derivative instrument - not permitted"
+            },
+            {
+              "asset_id": "STR-045",
+              "asset_name": "Structured Note Linked to Oil Prices",
+              "reason_excluded": "Structured product - complexity restriction"
+            },
+            {
+              "asset_id": "PVT-123",
+              "asset_name": "Private Equity Fund III",
+              "reason_excluded": "Illiquid alternative - liquidity constraint"
+            }
+          ]
+        },
+        {
+          "stage_number": 2,
+          "rule_name": "Credit Quality Filter",
+          "constraint_description": "Fixed income must be investment grade (BBB- or higher)",
+          "assets_before_filter": 7200,
+          "assets_after_filter": 5400,
+          "assets_removed": 1800,
+          "reduction_percentage": 25.0,
+          "sample_removed_assets": [
+            {
+              "asset_id": "BOND-789",
+              "asset_name": "High Yield Corp Bond 5.5% 2028",
+              "reason_excluded": "Credit rating BB+ - below investment grade"
+            },
+            {
+              "asset_id": "BOND-456",
+              "asset_name": "Emerging Market Sovereign Bond",
+              "reason_excluded": "Credit rating B - high risk profile"
+            },
+            {
+              "asset_id": "BOND-234",
+              "asset_name": "Distressed Debt Fund",
+              "reason_excluded": "Credit rating CCC - speculative grade"
+            }
+          ]
+        },
+        {
+          "stage_number": 3,
+          "rule_name": "Geographic Restriction",
+          "constraint_description": "Exclude securities from sanctioned countries and high-risk jurisdictions",
+          "assets_before_filter": 5400,
+          "assets_after_filter": 4100,
+          "assets_removed": 1300,
+          "reduction_percentage": 24.07,
+          "sample_removed_assets": [
+            {
+              "asset_id": "EQ-RUS-012",
+              "asset_name": "Russian Oil Company ADR",
+              "reason_excluded": "Sanctioned country - Russia"
+            },
+            {
+              "asset_id": "EQ-IRN-045",
+              "asset_name": "Iranian Industrial ETF",
+              "reason_excluded": "Sanctioned country - Iran"
+            },
+            {
+              "asset_id": "EQ-VEN-078",
+              "asset_name": "Venezuelan Telecom Stock",
+              "reason_excluded": "High-risk jurisdiction with sanctions"
+            }
+          ]
+        },
+        {
+          "stage_number": 4,
+          "rule_name": "Liquidity Filter",
+          "constraint_description": "Minimum average daily trading volume of $1M",
+          "assets_before_filter": 4100,
+          "assets_after_filter": 2500,
+          "assets_removed": 1600,
+          "reduction_percentage": 39.02,
+          "sample_removed_assets": [
+            {
+              "asset_id": "EQ-MICRO-234",
+              "asset_name": "Small Cap Biotech Inc",
+              "reason_excluded": "Average daily volume $450K - below minimum"
+            },
+            {
+              "asset_id": "EQ-PENNY-567",
+              "asset_name": "Micro-Cap Technology Stock",
+              "reason_excluded": "Average daily volume $200K - illiquid"
+            },
+            {
+              "asset_id": "BOND-MUNI-890",
+              "asset_name": "Municipal Bond Series 2020",
+              "reason_excluded": "Average daily volume $600K - insufficient liquidity"
+            }
+          ]
+        },
+        {
+          "stage_number": 5,
+          "rule_name": "ESG Screening",
+          "constraint_description": "Exclude tobacco, controversial weapons, and ESG score below 50",
+          "assets_before_filter": 2500,
+          "assets_after_filter": 847,
+          "assets_removed": 1653,
+          "reduction_percentage": 66.12,
+          "sample_removed_assets": [
+            {
+              "asset_id": "EQ-TOB-123",
+              "asset_name": "Tobacco Holdings International",
+              "reason_excluded": "Tobacco manufacturer - ESG exclusion"
+            },
+            {
+              "asset_id": "EQ-DEF-456",
+              "asset_name": "Defense Contractor - Cluster Munitions",
+              "reason_excluded": "Controversial weapons - landmines and cluster bombs"
+            },
+            {
+              "asset_id": "EQ-COAL-789",
+              "asset_name": "Coal Mining Corporation",
+              "reason_excluded": "ESG score 28 - environmental concerns"
+            }
+          ]
+        }
+      ],
+      "final_universe": {
+        "total_securities": 847,
+        "breakdown_by_asset_class": {
+          "equity": 512,
+          "fixed_income": 268,
+          "alternatives": 45,
+          "cash": 22
+        },
+        "breakdown_by_region": {
+          "north_america": 423,
+          "europe": 245,
+          "asia_pacific": 156,
+          "emerging_markets": 23
+        }
+      },
+      "visualization_data": {
+        "funnel_chart_data": [
+          {
+            "stage": "Initial Universe",
+            "count": 10000,
+            "percentage": 100.0
+          },
+          {
+            "stage": "After Asset Class Filter",
+            "count": 7200,
+            "percentage": 72.0
+          },
+          {
+            "stage": "After Credit Quality Filter",
+            "count": 5400,
+            "percentage": 54.0
+          },
+          {
+            "stage": "After Geographic Filter",
+            "count": 4100,
+            "percentage": 41.0
+          },
+          {
+            "stage": "After Liquidity Filter",
+            "count": 2500,
+            "percentage": 25.0
+          },
+          {
+            "stage": "After ESG Screening",
+            "count": 847,
+            "percentage": 8.47
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "agent_name": "Universe Simulation Agent",
+      "timestamp": "2025-01-18T10:30:00Z"
+    }
+  }
+}

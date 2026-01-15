@@ -1,0 +1,27 @@
+{
+  "workflow_created": true,
+  "agents_created": 5,
+  "agent_ids": {
+    "constraint_extraction_agent": "69694d88a5272eccb326b5ad",
+    "rule_translation_agent": "69694da49ea90559bbf3d87e",
+    "gap_analysis_agent": "69694dc1a5272eccb326b5b3",
+    "universe_simulation_agent": "69694de8a5272eccb326b5b4",
+    "report_generation_agent": "69694e229ea90559bbf3d88b"
+  },
+  "knowledge_bases": {
+    "investment_guidelines_kb": {
+      "rag_id": "69694d72f0744176a3bf0594",
+      "rag_name": "investmentguidelinesknowledgebaseru1x",
+      "used_by": ["constraint_extraction_agent"]
+    },
+    "security_master_kb": {
+      "rag_id": "69694dd1f0744176a3bf0596",
+      "rag_name": "securitymasterknowledgebasefe6x",
+      "used_by": ["universe_simulation_agent"]
+    }
+  },
+  "workflow_type": "sequential",
+  "total_nodes": 7,
+  "total_edges": 6,
+  "response_schemas_saved": 5
+}

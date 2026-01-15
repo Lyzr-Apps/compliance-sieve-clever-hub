@@ -1,0 +1,61 @@
+{
+  "agent_name": "Constraint Extraction Agent",
+  "agent_id": "69694d88a5272eccb326b5ad",
+  "agent_purpose": "parser",
+  "description": "Extracts investment constraints from PDF documents with multiple interpretations (neutral, conservative, liberal)",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "extracted_constraints": [
+        "any"
+      ],
+      "document_metadata": {
+        "total_constraints_found": "number",
+        "ambiguous_constraints": "number",
+        "document_sections_analyzed": [
+          "any"
+        ]
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string",
+      "error_message": "string"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "extracted_constraints": [],
+      "document_metadata": {
+        "total_constraints_found": 0,
+        "ambiguous_constraints": 0,
+        "document_sections_analyzed": []
+      }
+    },
+    "metadata": {
+      "agent_name": "Constraint Extraction Agent",
+      "timestamp": "2025-01-14T19:46:42.000Z",
+      "error_message": "No Investment Guideline PDF content provided. Please upload a document containing investment constraints, credit ratings, country restrictions, asset limits, or other compliance requirements for parsing."
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-15T20:35:46.681091",
+  "test_message_used": "Parse this sample text for testing",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "extracted_constraints": [],
+      "document_metadata": {
+        "total_constraints_found": 0,
+        "ambiguous_constraints": 0,
+        "document_sections_analyzed": []
+      }
+    },
+    "metadata": {
+      "agent_name": "Constraint Extraction Agent",
+      "timestamp": "2025-01-14T19:46:42.000Z",
+      "error_message": "No Investment Guideline PDF content provided. Please upload a document containing investment constraints, credit ratings, country restrictions, asset limits, or other compliance requirements for parsing."
+    }
+  }
+}
